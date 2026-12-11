@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo · Cérebro de um robô de fila</title>
+<link rel="stylesheet" href="../../assets/estilo.css">
+</head>
+<body>
+<main class="estreito largo">
+  <p class="migalha"><a href="../../">← portfólio</a> · <a href="../../cases/robo-de-fila.html">ler o case</a></p>
+  <h1>O cérebro de um robô de fila</h1>
+  <p class="lead">Doze chamados fictícios passam por uma cascata de seis perguntas. A primeira que falha define o destino. Ligue e desligue a correção do bug de ponto flutuante para ver a diferença.</p>
+
+  <div class="cartao controles">
+    <label><input type="checkbox" id="corrigido" checked> Usar a comparação em centavos (correção)</label>
+    <label>Modo
+      <select id="modo">
+        <option value="teste">Teste (só simula)</option>
+        <option value="lista-branca">Lista branca (CH-101, CH-102)</option>
+        <option value="producao">Produção</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="placar" id="placar"></div>
+
+  <div class="tabela-rolagem">
+    <table>
+      <thead><tr><th>Chamado</th><th>Cliente</th><th>Serviço</th><th class="num">Valor</th><th>Saída</th><th>Regra</th><th>Motivo</th><th>Ação</th></tr></thead>
+      <tbody id="linhas"></tbody>
+    </table>
+  </div>
+
+  <h2>A cascata</h2>
+  <ol id="regras"></ol>
+</main>
+
+<script type="module">
+import { REGRAS, processarLote, bateMultiplo, bateMultiploIngenuo } from './classificador.js';
+import * as dados from './dados-ficticios.js';
+
+const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const $ = (id) => document.getElementById(id);
+
+$('regras').innerHTML = REGRAS.map((r) => `<li>${r.pergunta} <span class="tag ${r.saida}">senão ${r.saida}</span></li>`).join('');
+
+function rodar() {
+  // troca a função de múltiplo na regra 5 conforme o checkbox
+  const regra5 = REGRAS.find((r) => r.id === 5);
+  const comparar = $('corrigido').checked ? bateMultiplo : bateMultiploIngenuo;
+  regra5.falhaSe = (ch, ctx) => {
+    const p = ctx.precos[ch.servico];
+    if (p.tipo === 'fixo') return Math.abs(ch.valor - p.valor) > 0.01;
+    return !comparar(ch.valor, p.valor);
+  };
+
+  const log = processarLote(dados.chamados, dados, { modo: $('modo').value, listaBranca: ['CH-101', 'CH-102'] });
+  const cont = { RESOLVER: 0, AJUSTAR: 0, VERIFICAR: 0 };
+  log.forEach((l) => cont[l.saida]++);
+  $('placar').innerHTML = Object.entries(cont).map(([k, v]) => `<div class="kpi ${k}"><span>${v}</span>${k}</div>`).join('');
+
+  $('linhas').innerHTML = log.map((l) => {
+    const ch = dados.chamados.find((c) => c.id === l.id);
+    return `<tr><td>${l.id}</td><td>${dados.clientes[ch.cliente]?.nome ?? '—'}</td><td>${ch.servico}</td>` +
+      `<td class="num">${brl.format(ch.valor)}</td><td><span class="tag ${l.saida}">${l.saida}</span></td>` +
+      `<td>${l.regra ?? '—'}</td><td>${l.motivo}</td><td>${l.acao}</td></tr>`;
+  }).join('');
+}
+
+$('corrigido').addEventListener('change', rodar);
+$('modo').addEventListener('change', rodar);
+rodar();
+</script>
+</body>
+</html>

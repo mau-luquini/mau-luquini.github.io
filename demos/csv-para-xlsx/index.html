@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo · CSV → XLSX no navegador</title>
+<link rel="stylesheet" href="../../assets/estilo.css">
+</head>
+<body>
+<main class="estreito">
+  <p class="migalha"><a href="../../">← portfólio</a> · <a href="../../cases/csv-para-xlsx.html">ler o case</a></p>
+  <h1>CSV → XLSX, sem sair do seu computador</h1>
+  <p class="lead">Escolha um CSV. A conversão roda inteira no seu navegador: nenhum byte vai para servidor. Sem biblioteca: o ZIP do XLSX é montado à mão e comprimido em fluxo.</p>
+
+  <div class="cartao">
+    <label class="botao" for="arquivo">Escolher CSV</label>
+    <input id="arquivo" type="file" accept=".csv,.txt,text/csv" hidden>
+    <button id="exemplo" class="botao secundario" type="button">Gerar CSV de exemplo (dados fictícios)</button>
+    <p id="status" class="status">Nenhum arquivo ainda.</p>
+    <div class="barra"><div id="progresso"></div></div>
+    <dl id="resultado" class="resultado" hidden></dl>
+  </div>
+
+  <h2>O que observar</h2>
+  <ul>
+    <li><strong>Documento com 11 ou 14 dígitos continua texto.</strong> No Excel ele não vira <code>1,23E+13</code> e não perde o zero à esquerda.</li>
+    <li><strong>Valor monetário vira número.</strong> <code>SOMA</code>, ordenação e tabela dinâmica funcionam direto.</li>
+    <li><strong>Data fica como texto.</strong> O Excel não troca dia por mês.</li>
+    <li><strong>Mais de 1.048.575 linhas?</strong> Uma aba nova abre sozinha.</li>
+  </ul>
+  <p class="nota">No Chrome e no Edge o arquivo é gravado direto no disco enquanto é gerado, com memória constante. Nos outros navegadores ele é montado em memória antes do download.</p>
+</main>
+
+<script type="module">
+import { converterCsvParaXlsx } from './xlsx-stream.js';
+
+const $ = (id) => document.getElementById(id);
+const fmt = new Intl.NumberFormat('pt-BR');
+
+async function destinoDeGravacao(nomeSugerido) {
+  if ('showSaveFilePicker' in window) {
+    try {
+      const h = await window.showSaveFilePicker({
+        suggestedName: nomeSugerido,
+        types: [{ description: 'Planilha Excel', accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] } }],
+      });
+      return { fluxo: await h.createWritable(), aoFim: () => {} };
+    } catch (e) {
+      if (e.name === 'AbortError') return null;
+    }
+  }
+  // Alternativa: acumula em memória e baixa no fim
+  const pedacos = [];
+  const fluxo = new WritableStream({ write: (c) => { pedacos.push(c); } });
+  return {
+    fluxo,
+    aoFim: () => {
+      const url = URL.createObjectURL(new Blob(pedacos, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+      const a = Object.assign(document.createElement('a'), { href: url, download: nomeSugerido });
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    },
+  };
+}
+
+async function converter(arquivo) {
+  const nome = arquivo.name.replace(/\.(csv|txt)$/i, '') + '.xlsx';
+  const destino = await destinoDeGravacao(nome);
+  if (!destino) return;
+  const t0 = performance.now();
+  $('status').textContent = `Convertendo ${arquivo.name}…`;
+  $('resultado').hidden = true;
+  try {
+    const r = await converterCsvParaXlsx(arquivo, destino.fluxo, (bytes, linhas) => {
+      $('progresso').style.width = Math.min(100, (bytes / arquivo.size) * 100).toFixed(1) + '%';
+      $('status').textContent = `${fmt.format(linhas)} linhas processadas…`;
+    });
+    destino.aoFim();
+    const seg = ((performance.now() - t0) / 1000).toFixed(1);
+    $('status').textContent = `Pronto em ${seg} s.`;
+    $('resultado').innerHTML =
+      `<dt>Linhas</dt><dd>${fmt.format(r.linhas)}</dd>` +
+      `<dt>Abas</dt><dd>${r.abas}</dd>` +
+      `<dt>Colunas numéricas</dt><dd>${r.tipos.filter((t) => t === 'n').length} de ${r.tipos.length}</dd>`;
+    $('resultado').hidden = false;
+  } catch (e) {
+    $('status').textContent = 'Erro: ' + e.message;
+  }
+}
+
+$('arquivo').addEventListener('change', (ev) => { const f = ev.target.files[0]; if (f) converter(f); });
+
+$('exemplo').addEventListener('click', () => {
+  // Dados 100% sintéticos: documentos e nomes gerados aleatoriamente
+  const nomes = ['Padaria Aurora', 'Estúdio Pixel', 'Clínica Ipê', 'Oficina Rota 9', 'Café Bússola', 'Loja Maré'];
+  const doc = (n) => Array.from({ length: n }, () => Math.floor(Math.random() * 10)).join('');
+  const linhas = ['id;cliente;documento;competencia;valor;status'];
+  for (let i = 1; i <= 50000; i++) {
+    const d = i % 3 === 0 ? '0' + doc(10) : doc(14); // alguns com zero à esquerda
+    const valor = (Math.random() * 900 + 29).toFixed(2).replace('.', ',');
+    linhas.push(`${i};${nomes[i % nomes.length]};${d};0${(i % 9) + 1}/2026;${valor};${i % 7 ? 'pago' : 'em aberto'}`);
+  }
+  const f = new File([linhas.join('\n')], 'exemplo-ficticio.csv', { type: 'text/csv' });
+  converter(f);
+});
+</script>
+</body>
+</html>

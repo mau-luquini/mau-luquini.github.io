@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maurício Luquini · Automação financeira, dados e IA aplicada</title>
+<meta name="description" content="Portfólio de Maurício Luquini: robôs, painéis e ferramentas que tiram trabalho repetitivo do financeiro.">
+<meta property="og:title" content="Maurício Luquini · Portfólio">
+<meta property="og:description" content="Robôs, painéis e ferramentas que tiram trabalho repetitivo do financeiro.">
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<main>
+  <header class="topo">
+    <strong>Maurício Luquini</strong>
+    <nav>
+      <a href="#cases">Cases</a>
+      <a href="#metodo">Método</a>
+      <a href="#demos">Demos</a>
+      <a href="#stack">Stack</a>
+      <a class="idioma" href="en/">🇺🇸 English</a>
+    </nav>
+  </header>
+
+  <section class="heroi">
+    <span class="selo">Garantia de Receita · Automação · Dados · IA aplicada</span>
+    <h1>Eu tiro o trabalho repetitivo <span>do financeiro</span> e devolvo tempo para quem analisa.</h1>
+    <p class="lead">Sou analista sênior de Faturamento e Garantia de Receita. Vim do processo, não da engenharia, e é por isso que começo pela dor de quem opera. Construo robôs de fila, painéis e ferramentas que conferem, decidem e explicam, sempre com uma pessoa no circuito quando a regra não fecha.</p>
+    <div class="numeros">
+      <div><strong>~140 h</strong><span>por mês devolvidas ao time, medidas</span></div>
+      <div><strong>8</strong><span>ferramentas em produção</span></div>
+      <div><strong>3</strong><span>robôs de fila sobre o mesmo núcleo</span></div>
+      <div><strong>3</strong><span>academias de IA para áreas não técnicas</span></div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <h2>Cases</h2>
+    <div class="grade">
+      <a class="case" href="cases/robo-de-fila.html">
+        <span class="icone">🤖</span>
+        <h3>Robôs que atendem filas de chamados sozinhos</h3>
+        <p>Pipeline horário que lê o Jira, cruza com o BigQuery, decide numa cascata de regras e fecha o que confere.</p>
+        <span class="ganho">~110 h/mês · 3 robôs em produção</span>
+        <div class="rodape"><span class="chip">Apps Script</span><span class="chip">Jira API</span><span class="chip">BigQuery</span></div>
+      </a>
+      <a class="case" href="cases/csv-para-xlsx.html">
+        <span class="icone">⚡</span>
+        <h3>CSV de 300 MB para Excel em 71 s, sem servidor</h3>
+        <p>ZIP montado à mão e compressão em fluxo no navegador. O dado sensível nunca sai da máquina.</p>
+        <span class="ganho">1,79 M de linhas · memória constante</span>
+        <div class="rodape"><span class="chip">Streams API</span><span class="chip">OOXML</span><span class="chip">Web Workers</span></div>
+      </a>
+      <a class="case" href="cases/conciliacao-fiscal.html">
+        <span class="icone">🧾</span>
+        <h3>Conciliação fiscal com trava antiduplicidade</h3>
+        <p>Receita × ERP × notas na prefeitura: acha a nota que faltou, a que sobrou, e monta o arquivo de emissão em lote.</p>
+        <span class="ganho">+8 h/mês · notas duplicadas evitadas</span>
+        <div class="rodape"><span class="chip">BigQuery SQL</span><span class="chip">SAP</span><span class="chip">React</span></div>
+      </a>
+      <a class="case" href="cases/painel-executivo.html">
+        <span class="icone">📊</span>
+        <h3>O painel que aposentou a apresentação mensal</h3>
+        <p>Histórico conferido + carga automática, status do fechamento e export para .pptx com um clique.</p>
+        <span class="ganho">8 h → 30 min por mês</span>
+        <div class="rodape"><span class="chip">React</span><span class="chip">BigQuery</span><span class="chip">pptx</span></div>
+      </a>
+      <a class="case" href="cases/painel-chamados.html">
+        <span class="icone">🔭</span>
+        <h3>Painel de chamados e a métrica que mentia</h3>
+        <p>Volumetria, SLA e robô × humano. A heurística "óbvia" mais que dobrava o número do robô.</p>
+        <span class="ganho">Métrica trocada pela evidência real</span>
+        <div class="rodape"><span class="chip">Jira API</span><span class="chip">Cache</span><span class="chip">SLA</span></div>
+      </a>
+      <a class="case" href="cases/checklist-fechamento.html">
+        <span class="icone">🗓️</span>
+        <h3>Checklist do fechamento com prazo em dia útil</h3>
+        <p>85 tarefas que nascem com prazo calculado sobre feriados móveis. A situação é sempre derivada, nunca gravada.</p>
+        <span class="ganho">~1.000 tarefas históricas migradas</span>
+        <div class="rodape"><span class="chip">React</span><span class="chip">SQLite</span><span class="chip">Datas em UTC</span></div>
+      </a>
+      <a class="case" href="cases/conciliacao-pagamentos.html">
+        <span class="icone">💳</span>
+        <h3>Conciliação diária de pagamentos</h3>
+        <p>Para cada gateway, três bases: pagamentos × extrato bancário × faturamento. Tem até leitor próprio de .xls binário.</p>
+        <span class="ganho">Em implantação · ~4 h/dia previstas</span>
+        <div class="rodape"><span class="chip">BigQuery</span><span class="chip">Discovery</span><span class="chip">Node</span></div>
+      </a>
+      <a class="case" href="cases/academias-de-ia.html">
+        <span class="icone">🎓</span>
+        <h3>Academias gamificadas de IA</h3>
+        <p>Trilhas, desafios avaliados por IA, XP, níveis e medalhas, do "nunca usei" ao primeiro agente.</p>
+        <span class="ganho">3 academias · até 16 trilhas</span>
+        <div class="rodape"><span class="chip">Gemini</span><span class="chip">Claude</span><span class="chip">Python</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="metodo">
+    <h2>Como eu trabalho</h2>
+    <ol class="passos">
+      <li><strong>Entender a fila</strong><span>Sento com quem opera e peço para pensar em voz alta em 5 a 10 casos. É daí que sai o cérebro.</span></li>
+      <li><strong>Mapear os dados</strong><span>Quais campos, quais tabelas, e com que frequência cada uma atualiza.</span></li>
+      <li><strong>Escrever as regras em português</strong><span>Uma cascata ordenada, validada com o time antes de virar código.</span></li>
+      <li><strong>Reaproveitar o núcleo</strong><span>~80% de uma automação nova é reuso. Escrevo só o que é específico.</span></li>
+      <li><strong>Testar com segurança</strong><span>Dry-run → lista branca → produção. Nunca direto.</span></li>
+      <li><strong>Medir e entregar</strong><span>Métrica desde o dia 1, documentação e handover para o time.</span></li>
+    </ol>
+
+    <h3 style="margin-top:2rem">Princípios</h3>
+    <div class="principios">
+      <blockquote><p>O robô nunca chuta. Deu certo, resolve; deu qualquer coisa errada, vai para uma pessoa, com o motivo escrito.</p></blockquote>
+      <blockquote><p>Só entra no placar o ganho com linha de base medida. Projeção sai marcada como projeção.</p></blockquote>
+      <blockquote><p>Divergência entre fontes fica documentada na tela, não escondida.</p></blockquote>
+      <blockquote><p>Regra fixa vai para o código. Tabela de valores fica com a área, editável sem deploy.</p></blockquote>
+    </div>
+  </section>
+
+  <section id="demos">
+    <h2>Demos que rodam no seu navegador</h2>
+    <p class="lead">Reescritas do zero para o portfólio, com dados 100% fictícios.</p>
+    <div class="grade">
+      <div class="case">
+        <span class="icone">🤖</span><h3>Cérebro de um robô de fila</h3>
+        <p>12 chamados, 6 regras, 3 saídas. Liga e desliga a correção do bug de ponto flutuante.</p>
+        <div class="acoes"><a href="demos/classificador-cascata/">Abrir demo</a><a href="https://github.com/mau-luquini/mau-luquini.github.io/tree/main/demos/classificador-cascata">Código</a></div>
+      </div>
+      <div class="case">
+        <span class="icone">⚡</span><h3>CSV → XLSX em streaming</h3>
+        <p>Converte um CSV seu, ou um fictício de 50 mil linhas, sem sair do navegador.</p>
+        <div class="acoes"><a href="demos/csv-para-xlsx/">Abrir demo</a><a href="https://github.com/mau-luquini/mau-luquini.github.io/tree/main/demos/csv-para-xlsx">Código</a></div>
+      </div>
+      <div class="case">
+        <span class="icone">🧾</span><h3>Motor de conciliação</h3>
+        <p>Normalização de documento, chave composta, aba de arredondamento e trava antiduplicidade. Com testes.</p>
+        <div class="acoes"><a href="https://github.com/mau-luquini/mau-luquini.github.io/tree/main/demos/conciliacao">Código</a></div>
+      </div>
+      <div class="case">
+        <span class="icone">🗓️</span><h3>Prazo em dia útil</h3>
+        <p>Feriados móveis pela Páscoa, datas em UTC e situação derivada. Com testes.</p>
+        <div class="acoes"><a href="https://github.com/mau-luquini/mau-luquini.github.io/tree/main/demos/dias-uteis">Código</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <h2>Stack</h2>
+    <div class="stack">
+      <span>JavaScript</span><span>Google Apps Script</span><span>SQL / BigQuery</span><span>React</span><span>Node.js</span>
+      <span>Python</span><span>Jira REST API</span><span>Google Sheets</span><span>SAP (fiscal)</span><span>NFS-e</span>
+      <span>OOXML (xlsx/pptx)</span><span>IA generativa (Claude, Gemini)</span>
+    </div>
+  </section>
+
+  <footer>
+    <p>Todos os cases são de trabalho real. Nomes de empresa, pessoas, clientes e parceiros foram removidos, e os números que pudessem identificar alguém foram arredondados ou trocados por percentuais. O código público foi reescrito do zero com dados fictícios.</p>
+    <p><a href="https://github.com/mau-luquini">GitHub</a> · <!-- LINKEDIN: troque a linha abaixo pelo seu link -->
+      <a href="https://www.linkedin.com/">LinkedIn</a></p>
+  </footer>
+</main>
+</body>
+</html>

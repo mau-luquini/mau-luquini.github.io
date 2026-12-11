@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maurício Luquini · Finance automation, data and applied AI</title>
+<meta name="description" content="Portfolio of Maurício Luquini: robots, dashboards and tools that take repetitive work off finance teams.">
+<meta property="og:title" content="Maurício Luquini · Portfolio">
+<meta property="og:description" content="Robots, dashboards and tools that take repetitive work off finance teams.">
+<link rel="alternate" hreflang="pt-BR" href="../">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<main>
+  <header class="topo">
+    <strong>Maurício Luquini</strong>
+    <nav>
+      <a href="#cases">Cases</a>
+      <a href="#method">Method</a>
+      <a href="#demos">Demos</a>
+      <a href="#stack">Stack</a>
+      <a class="idioma" href="../">🇧🇷 Português</a>
+    </nav>
+  </header>
+
+  <section class="heroi">
+    <span class="selo">Revenue Assurance · Automation · Data · Applied AI</span>
+    <h1>I take repetitive work <span>off finance teams</span> and give time back to the people who analyze.</h1>
+    <p class="lead">I'm a senior Billing and Revenue Assurance analyst based in Brazil. I came from the process side, not from engineering, which is why I always start from the pain of the people doing the work. I build queue robots, dashboards and tools that check, decide and explain, always with a human in the loop when a rule doesn't close.</p>
+    <div class="numeros">
+      <div><strong>~140 h</strong><span>per month given back to the team, measured</span></div>
+      <div><strong>8</strong><span>tools in production</span></div>
+      <div><strong>3</strong><span>queue robots on one shared core</span></div>
+      <div><strong>3</strong><span>AI academies for non-technical teams</span></div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <h2>Cases</h2>
+    <div class="grade">
+      <a class="case" href="cases/queue-robots.html">
+        <span class="icone">🤖</span>
+        <h3>Robots that work ticket queues on their own</h3>
+        <p>An hourly pipeline that reads Jira, joins with BigQuery, decides through a rule cascade and closes what checks out.</p>
+        <span class="ganho">~110 h/month · 3 robots in production</span>
+        <div class="rodape"><span class="chip">Apps Script</span><span class="chip">Jira API</span><span class="chip">BigQuery</span></div>
+      </a>
+      <a class="case" href="cases/csv-to-xlsx.html">
+        <span class="icone">⚡</span>
+        <h3>300 MB CSV to Excel in 71 s, serverless</h3>
+        <p>Hand-built ZIP and streaming compression in the browser. Sensitive data never leaves the machine.</p>
+        <span class="ganho">1.79 M rows · constant memory</span>
+        <div class="rodape"><span class="chip">Streams API</span><span class="chip">OOXML</span><span class="chip">Web Workers</span></div>
+      </a>
+      <a class="case" href="cases/tax-reconciliation.html">
+        <span class="icone">🧾</span>
+        <h3>Tax reconciliation with a duplicate guard</h3>
+        <p>Revenue × ERP × invoices issued at city hall: finds the missing invoice, the extra one, and builds the bulk-issue file.</p>
+        <span class="ganho">+8 h/month · duplicate invoices prevented</span>
+        <div class="rodape"><span class="chip">BigQuery SQL</span><span class="chip">SAP</span><span class="chip">React</span></div>
+      </a>
+      <a class="case" href="cases/executive-dashboard.html">
+        <span class="icone">📊</span>
+        <h3>The dashboard that retired the monthly deck</h3>
+        <p>Verified history + automatic load, close status, and one-click .pptx export.</p>
+        <span class="ganho">8 h → 30 min per month</span>
+        <div class="rodape"><span class="chip">React</span><span class="chip">BigQuery</span><span class="chip">pptx</span></div>
+      </a>
+      <a class="case" href="cases/ticket-dashboard.html">
+        <span class="icone">🔭</span>
+        <h3>A ticket dashboard and the metric that lied</h3>
+        <p>Volume, SLA and robot × human. The "obvious" heuristic more than doubled the robot's count.</p>
+        <span class="ganho">Metric replaced by real evidence</span>
+        <div class="rodape"><span class="chip">Jira API</span><span class="chip">Cache</span><span class="chip">SLA</span></div>
+      </a>
+      <a class="case" href="cases/month-end-checklist.html">
+        <span class="icone">🗓️</span>
+        <h3>Month-end checklist with business-day deadlines</h3>
+        <p>85 tasks born with deadlines computed over moving holidays. Status is always derived, never stored.</p>
+        <span class="ganho">~1,000 historical tasks migrated</span>
+        <div class="rodape"><span class="chip">React</span><span class="chip">SQLite</span><span class="chip">UTC dates</span></div>
+      </a>
+      <a class="case" href="cases/payment-reconciliation.html">
+        <span class="icone">💳</span>
+        <h3>Daily payment reconciliation</h3>
+        <p>Three sources per gateway: payments × bank statement × billing. Includes a custom binary .xls reader.</p>
+        <span class="ganho">Rolling out · ~4 h/day expected</span>
+        <div class="rodape"><span class="chip">BigQuery</span><span class="chip">Discovery</span><span class="chip">Node</span></div>
+      </a>
+      <a class="case" href="cases/ai-academies.html">
+        <span class="icone">🎓</span>
+        <h3>Gamified AI academies</h3>
+        <p>Tracks, AI-graded challenges, XP, levels and badges, from "never used it" to a first agent.</p>
+        <span class="ganho">3 academies · up to 16 tracks</span>
+        <div class="rodape"><span class="chip">Gemini</span><span class="chip">Claude</span><span class="chip">Python</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="method">
+    <h2>How I work</h2>
+    <ol class="passos">
+      <li><strong>Understand the queue</strong><span>I sit with the people doing the work and ask them to think out loud through 5 to 10 cases. That's where the robot's brain comes from.</span></li>
+      <li><strong>Map the data</strong><span>Which fields, which tables, and how often each one refreshes.</span></li>
+      <li><strong>Write the rules in plain language</strong><span>An ordered cascade, validated with the team before it becomes code.</span></li>
+      <li><strong>Reuse the core</strong><span>~80% of a new automation is reuse. I only write what's specific.</span></li>
+      <li><strong>Test safely</strong><span>Dry-run → allow-list → production. Never straight to production.</span></li>
+      <li><strong>Measure and hand over</strong><span>Metrics from day one, documentation and handover to the team.</span></li>
+    </ol>
+
+    <h3 style="margin-top:2rem">Principles</h3>
+    <div class="principios">
+      <blockquote><p>The robot never guesses. If everything checks out, it resolves; if anything is off, it goes to a person, with the reason written down.</p></blockquote>
+      <blockquote><p>Only gains with a measured baseline count. Projections are labeled as projections.</p></blockquote>
+      <blockquote><p>Disagreements between sources are shown on screen, not hidden.</p></blockquote>
+      <blockquote><p>Fixed rules live in code. Value tables stay with the business, editable without a deploy.</p></blockquote>
+    </div>
+  </section>
+
+  <section id="demos">
+    <h2>Demos that run in your browser</h2>
+    <p class="lead">Rewritten from scratch for this portfolio, with 100% fictional data. The demo UI is in Portuguese; the code is commented.</p>
+    <div class="grade">
+      <div class="case">
+        <span class="icone">🤖</span><h3>A queue robot's brain</h3>
+        <p>12 tickets, 6 rules, 3 outcomes. Toggle the floating-point bug fix on and off.</p>
+        <div class="acoes"><a href="../demos/classificador-cascata/">Open demo</a><a href="https://github.com/mau-luquini/mau-luquini.github.io/tree/main/demos/classificador-cascata">Code</a></div>
+      </div>
+      <div class="case">
+        <span class="icone">⚡</span><h3>Streaming CSV → XLSX</h3>
+        <p>Converts your CSV, or a fictional 50k-row one, without leaving the browser.</p>
+        <div class="acoes"><a href="../demos/csv-para-xlsx/">Open demo</a><a href="https://github.com/mau-luquini/mau-luquini.github.io/tree/main/demos/csv-para-xlsx">Code</a></div>
+      </div>
+      <div class="case">
+        <span class="icone">🧾</span><h3>Reconciliation engine</h3>
+        <p>ID normalization, composite key, rounding bucket and duplicate guard. With tests.</p>
+        <div class="acoes"><a href="https://github.com/mau-luquini/mau-luquini.github.io/tree/main/demos/conciliacao">Code</a></div>
+      </div>
+      <div class="case">
+        <span class="icone">🗓️</span><h3>Business-day deadlines</h3>
+        <p>Moving holidays from Easter, UTC dates and derived status. With tests.</p>
+        <div class="acoes"><a href="https://github.com/mau-luquini/mau-luquini.github.io/tree/main/demos/dias-uteis">Code</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <h2>Stack</h2>
+    <div class="stack">
+      <span>JavaScript</span><span>Google Apps Script</span><span>SQL / BigQuery</span><span>React</span><span>Node.js</span>
+      <span>Python</span><span>Jira REST API</span><span>Google Sheets</span><span>SAP (tax)</span><span>Brazilian e-invoicing (NFS-e)</span>
+      <span>OOXML (xlsx/pptx)</span><span>Generative AI (Claude, Gemini)</span>
+    </div>
+  </section>
+
+  <footer>
+    <p>Every case comes from real work. Company, people, customer and partner names were removed, and numbers that could identify anyone were rounded or turned into percentages. Public code was rewritten from scratch with fictional data.</p>
+    <p><a href="https://github.com/mau-luquini">GitHub</a> · <!-- LINKEDIN: replace the line below with your link -->
+      <a href="https://www.linkedin.com/">LinkedIn</a></p>
+  </footer>
+</main>
+</body>
+</html>

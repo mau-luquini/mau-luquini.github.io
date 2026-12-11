@@ -1,0 +1,19 @@
+title: Maurício Luquini · Portfólio
+description: Automação de processos financeiros, dados e IA aplicada
+markdown: kramdown
+exclude:
+  - README.md
+  - README.en.md
+  - LICENSE
+  - "**/*.test.mjs"
+defaults:
+  - scope:
+      path: "cases"
+    values:
+      layout: case
+      lang: pt
+  - scope:
+      path: "en/cases"
+    values:
+      layout: case
+      lang: en

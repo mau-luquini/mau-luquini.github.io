@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="{% if page.lang == 'en' %}en{% else %}pt-BR{% endif %}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} · Maurício Luquini</title>
+<meta name="description" content="{{ page.resumo }}">
+<link rel="stylesheet" href="{{ '/assets/estilo.css' | relative_url }}">
+</head>
+<body>
+<main class="estreito">
+  <div class="topo">
+    {% if page.lang == 'en' %}
+      <a href="{{ '/en/' | relative_url }}">← portfolio</a>
+      <a class="idioma" href="{{ page.outro_idioma | relative_url }}">🇧🇷 Português</a>
+    {% else %}
+      <a href="{{ '/' | relative_url }}">← portfólio</a>
+      <a class="idioma" href="{{ page.outro_idioma | relative_url }}">🇺🇸 English</a>
+    {% endif %}
+  </div>
+
+  <span class="chip">{{ page.categoria }}</span>
+  <h1>{{ page.title }}</h1>
+  <p class="lead">{{ page.resumo }}</p>
+
+  <dl class="ficha">
+    <div><dt>{% if page.lang == 'en' %}Role{% else %}Papel{% endif %}</dt><dd>{{ page.papel }}</dd></div>
+    <div><dt>{% if page.lang == 'en' %}When{% else %}Quando{% endif %}</dt><dd>{{ page.periodo }}</dd></div>
+    <div><dt>{% if page.lang == 'en' %}Result{% else %}Resultado{% endif %}</dt><dd>{{ page.ganho }}</dd></div>
+    <div><dt>Stack</dt><dd>{{ page.stack }}</dd></div>
+  </dl>
+
+  {% if page.demo %}
+  <p><a class="botao" href="{{ page.demo | relative_url }}">{% if page.lang == 'en' %}Open the live demo (fictional data) →{% else %}Abrir a demo ao vivo (dados fictícios) →{% endif %}</a></p>
+  {% endif %}
+
+  <p class="aviso">{% if page.lang == 'en' %}Built at work. Names, numbers that could identify the company, customers and partners have been removed or replaced. Code shown here was rewritten from scratch with fictional data.{% else %}Construído no trabalho. Nomes, números que identifiquem a empresa, clientes e parceiros foram removidos ou trocados. O código mostrado aqui foi reescrito do zero com dados fictícios.{% endif %}</p>
+
+  <article>
+    {{ content }}
+  </article>
+
+  <footer>
+    Maurício Luquini · <a href="https://github.com/mau-luquini">github.com/mau-luquini</a>
+  </footer>
+</main>
+</body>
+</html>
